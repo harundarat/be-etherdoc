@@ -30,9 +30,9 @@ export const PDF_UPLOAD_MULTER_OPTIONS = {
     fieldNameSize: 64,
     fieldSize: 16 * 1024,
     fields: 8,
-    // Busboy reports LIMIT_FILE_SIZE once this threshold is reached, so use
-    // one byte above the inclusive public limit.
-    fileSize: PDF_UPLOAD_MAX_BYTES + 1,
+    // Multer >= 2.5 treats limits as inclusive maximums (it passes limit + 1 to
+    // busboy itself), so this keeps the public 5 MiB limit inclusive.
+    fileSize: PDF_UPLOAD_MAX_BYTES,
     files: 1,
     parts: 9,
   },
